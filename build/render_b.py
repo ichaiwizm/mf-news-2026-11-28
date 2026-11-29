@@ -64,7 +64,7 @@ def panels_html():
     for i, p in enumerate(B.PANELS, 1):
         c = COL[p["region"]]
         out.append(
-            f'<div class="pn"><div class="art">{RICH.get(p["scene"], SCENES[p["scene"]])}</div>'
+            f'<div class="pn"><div class="art">{RICH.get(p["scene"]) or SCENES[p["scene"]]}</div>'
             f'<div class="pk" style="color:{c}"><i class="pnum" style="background:{c}">{i}</i>{e(p["kicker"])}</div>'
             f'<div class="ph">{e(p["head"])}</div>'
             f'<div class="pr"><b style="color:{c}">{e(p["num"])}</b><span>{e(p["numlab"])}</span></div></div>'
@@ -73,15 +73,17 @@ def panels_html():
 
 
 def briefs_html():
-    cols = [[], []]
-    split = B.BRIEF_SPLIT
-    for k, (reg, items) in enumerate(B.BRIEFS):
-        c = COL[reg]
-        block = [f'<div class="bh" style="color:{c};border-color:{c}">{e(reg)}</div>']
-        for ic, txt, _, _ in items:
-            block.append(f'<div class="b">{icon(ic, 13, c)}<span>{e(txt)}</span></div>')
-        cols[0 if k < split else 1].append("".join(block))
-    return "".join(f'<div class="bc">{"".join(c)}</div>' for c in cols)
+    by = dict(B.BRIEFS)
+    out = []
+    for regs in B.BRIEF_COLS:
+        block = []
+        for reg in regs:
+            c = COL[reg]
+            block.append(f'<div class="bh" style="color:{c};border-color:{c}">{e(reg)}</div>')
+            for ic, txt, _, _ in by[reg]:
+                block.append(f'<div class="b">{icon(ic, 13, c)}<span>{e(txt)}</span></div>')
+        out.append(f'<div class="bc">{"".join(block)}</div>')
+    return "".join(out)
 
 
 CSS = """
@@ -94,7 +96,7 @@ body{font-family:'Inter',sans-serif;color:#141414;padding:8px 10px 0 10px;positi
 .mast h1{font-family:'Noto Serif Display','Noto Serif',serif;font-weight:900;font-size:57px;line-height:1;letter-spacing:-1px;white-space:nowrap;text-align:center}
 .sub{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.6px;padding:3px 0;border-bottom:1px solid #141414}
 .sub .red{color:#b3202e}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 7px;margin-top:5px}
 .pn{border:1px solid #9a9a9a;background:#fff;height:%(ph)spx;display:flex;flex-direction:column}
 .pn .art{height:%(arth)spx;position:relative;overflow:hidden;border-bottom:1px solid #9a9a9a}
 .pn .art svg{display:block}
@@ -109,12 +111,12 @@ body{font-family:'Inter',sans-serif;color:#141414;padding:8px 10px 0 10px;positi
 .mh{font-size:10px;font-weight:900;letter-spacing:1.2px;display:flex;justify-content:space-between}
 .map{height:%(maph)spx;border:1px solid #9a9a9a;margin-top:2px;overflow:hidden}
 .mlg{font-size:9.6px;font-weight:700;color:#333;margin-top:2px;line-height:1.25}
-.nums{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2px solid #141414;margin-top:4px}
+.nums{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #141414;margin-top:4px}
 .num{padding:3px 4px;border-bottom:1px solid #ccc}
-.num:not(:nth-child(3n)){border-right:1px solid #ccc}
-.num b{display:block;font-family:'Noto Serif Display','Noto Serif',serif;font-size:19px;font-weight:900;line-height:1}
-.num span{font-size:10px;font-weight:700;color:#333}
-.briefs{flex:1;display:flex;gap:10px;min-width:0}
+.num:nth-child(odd){border-right:1px solid #ccc}
+.num b{display:block;font-family:'Noto Serif Display','Noto Serif',serif;font-size:20px;font-weight:900;line-height:1}
+.num span{font-size:9.6px;font-weight:700;color:#333;white-space:nowrap;display:block;overflow:hidden}
+.briefs{flex:1;display:flex;gap:8px;min-width:0}
 .bc{flex:1;min-width:0}
 .btitle{font-size:10px;font-weight:900;letter-spacing:1.2px}
 .bh{font-size:10.4px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;border-bottom:2px solid;margin:3px 0 1px}
@@ -137,7 +139,7 @@ def page(m):
 <div class="grid">{panels_html()}</div>
 <div class="low">
   <div class="left">
-    <div class="mh"><span>WHERE: PANELS 1&ndash;8 + BRIEFS (DOTS)</span><span>28.11.26</span></div>
+    <div class="mh"><span>WHERE: PANELS 1&ndash;12 + BRIEF DOTS</span><span>28.11.26</span></div>
     <div class="map">{map_svg(m)}</div>
     <div class="nums">{nums}</div>
   </div>

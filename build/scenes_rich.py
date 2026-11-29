@@ -275,7 +275,7 @@ def crete():
              '<path d="M196 90V80" stroke="#333"/><path d="M196 80h8v5h-8z" fill="#1d4fa0"/>')
     b.append('<text x="190" y="128" text-anchor="middle" font-size="6.5" font-weight="900" fill="#fff">COAST GUARD</text>')
     b.append('<path d="M124 104c6-2 10 2 16 0" stroke="#fff" stroke-width="1" fill="none"/>')
-    b.append('<text x="4" y="12" font-size="7" font-weight="900" fill="#1f3f5f">FROM LIBYA</text>')
+    b.append('<text x="6" y="22" font-size="7" font-weight="900" fill="#1f3f5f">FROM LIBYA</text>')
     return svg("cr", "".join(b), ("#9fd1f2", "#e3f1fa"))
 
 
@@ -289,3 +289,127 @@ RICH = {
     "victoria": victoria(),
     "crete": crete(),
 }
+
+
+# --------------------------------------------------------------------------- 9 Palmeiras
+def libertadores():
+    b = []
+    # floodlights
+    for x in (18, 228):
+        b.append(f'<path d="M{x} 70V14" stroke="#555" stroke-width="2"/><rect x="{x-9}" y="6" width="18" height="9" fill="#fffbe0" stroke="#555"/>'
+                 f'<path d="M{x-9} 15L{x-40 if x < 100 else x+40} 90L{x+20 if x < 100 else x-20} 90z" fill="#fffbe0" opacity=".12"/>')
+    # stands with green crowd
+    b.append('<path d="M0 46h246v40H0z" fill="#20352a"/>')
+    b.append('<g>' + "".join(f'<circle cx="{4+i*6.2:.1f}" cy="{52+(i%3)*9}" r="2.4" fill="{["#1f8a4c","#f4f4f4","#2fae5f"][i%3]}"/>' for i in range(40)) + "</g>")
+    b.append('<path d="M0 84h246v48H0z" fill="#2f8f46"/><path d="M0 96h246M0 112h246" stroke="#3aa356" stroke-width="6"/>')
+    # scoreboard
+    b.append('<rect x="70" y="8" width="106" height="26" rx="3" fill="#111" stroke="#f4c96b"/>'
+             '<text x="123" y="19" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff">PALMEIRAS 1-0 ESTUDIANTES</text>'
+             '<text x="123" y="30" text-anchor="middle" font-size="6.5" font-weight="800" fill="#f4c96b">COPA LIBERTADORES FINAL</text>')
+    # players in green lifting trophy
+    def player(x, y, arm=None):
+        return person(x, y, 1.35, "#13753a", "#f4f4f4", ["#c99a72", "#a87850", "#e0b48c"][int(x) % 3], arm)
+    b.append("".join(player(x, 124, "up" if i in (1, 3, 5) else None) for i, x in enumerate((70, 86, 102, 144, 160, 176))))
+    b.append('<g transform="translate(110,52)"><path d="M0 4h26v12c0 9-6 14-13 14S0 25 0 16z" fill="#e5c158" stroke="#7a5d12"/>'
+             '<path d="M0 8h-6c0 7 3 10 8 10M26 8h6c0 7-3 10-8 10" fill="none" stroke="#7a5d12" stroke-width="1.6"/>'
+             '<path d="M10 30h6v8h-6zM5 38h16v5H5z" fill="#7a5d12"/></g>')
+    b.append(person(123, 124, 1.45, "#13753a", "#f4f4f4", "#a87850", arm="up"))
+    b.append('<path d="M127 102l-6 -14" stroke="#13753a" stroke-width="3" stroke-linecap="round"/>')
+    b.append('<g>' + "".join(f'<rect x="{x}" y="{y}" width="3.4" height="1.8" fill="{c}" transform="rotate({x%50} {x} {y})"/>' for x, y, c in
+             [(40, 40, "#2fae5f"), (60, 52, "#fff"), (90, 44, "#2fae5f"), (150, 40, "#fff"), (170, 56, "#2fae5f"), (200, 46, "#fff"), (30, 66, "#fff"), (210, 70, "#2fae5f"), (140, 66, "#2fae5f"), (100, 70, "#fff")]) + "</g>")
+    b.append('<text x="4" y="128" font-size="6.5" font-weight="900" fill="#fff">MONTEVIDEO</text>')
+    return svg("lib", "".join(b), ("#0c1730", "#26406a"))
+
+
+# --------------------------------------------------------------------------- 10 Tbilisi
+def tbilisi():
+    b = []
+    # parliament-like colonnade building
+    b.append('<rect x="56" y="34" width="134" height="58" fill="#d9d2c0" stroke="#7a7262"/><rect x="50" y="28" width="146" height="8" fill="#cfc7b3" stroke="#7a7262"/>')
+    b.append("".join(f'<rect x="{62+i*13}" y="40" width="6" height="52" fill="#efe9da" stroke="#a39a86" stroke-width=".5"/>' for i in range(10)))
+    b.append('<path d="M118 18v10" stroke="#555"/><rect x="118" y="12" width="14" height="8" fill="#fff" stroke="#999" stroke-width=".4"/>'
+             '<path d="M125 12v8M118 16h14" stroke="#d6262b" stroke-width="1.6"/>')
+    b.append('<path d="M0 92h246v40H0z" fill="#2b2f3a"/>')
+    # crowd with phone lights
+    import random
+    rnd = random.Random(28)
+    heads = []
+    for row, (y, s) in enumerate(((104, 1.6), (114, 1.9), (126, 2.3))):
+        for i in range(30):
+            x = i * 8.4 + (row % 2) * 4
+            heads.append(f'<circle cx="{x:.1f}" cy="{y + rnd.uniform(-1.5, 1.5):.1f}" r="{s*1.9:.1f}" fill="{["#1c1f27","#2a2e38","#3a3528"][rnd.randint(0,2)]}"/>')
+    b.append("".join(heads))
+    b.append("".join(f'<circle cx="{x}" cy="{y}" r="1.3" fill="#fff6b0"/>' for x, y in [(20, 98), (52, 96), (88, 99), (140, 97), (176, 95), (214, 99), (236, 96), (110, 94)]))
+    # EU flags + Georgian flags on poles
+    def eu(x, y):
+        stars = "".join(f'<circle cx="{x+14+7*__import__("math").cos(a*0.5236):.1f}" cy="{y+9+6*__import__("math").sin(a*0.5236):.1f}" r=".9" fill="#ffd400"/>' for a in range(12))
+        return f'<path d="M{x} {y}v40" stroke="#555" stroke-width="1.2"/><rect x="{x}" y="{y}" width="28" height="18" fill="#1d3f9c"/>{stars}'
+    def ge(x, y):
+        return (f'<path d="M{x} {y}v40" stroke="#555" stroke-width="1.2"/><rect x="{x}" y="{y}" width="26" height="17" fill="#fff"/>'
+                f'<path d="M{x+13} {y}v17M{x} {y+8.5}h26" stroke="#d6262b" stroke-width="3"/>'
+                f'<path d="M{x+6} {y+2}v5M{x+3.5} {y+4.5}h5M{x+20} {y+2}v5M{x+17.5} {y+4.5}h5M{x+6} {y+11}v5M{x+3.5} {y+13.5}h5M{x+20} {y+11}v5M{x+17.5} {y+13.5}h5" stroke="#d6262b" stroke-width="1.2"/>')
+    b.append(eu(16, 62) + ge(66, 58) + eu(150, 56) + ge(196, 64) + eu(110, 70))
+    b.append('<text x="242" y="128" text-anchor="end" font-size="6.5" font-weight="900" fill="#fff">TBILISI</text>')
+    return svg("tb", "".join(b), ("#1b2440", "#5a5f80"))
+
+
+# --------------------------------------------------------------------------- 11 Myanmar
+def myanmar():
+    b = ['<path d="M0 100h246v32H0z" fill="#9a8a5a"/>']
+    b.append('<path d="M0 100c30-14 60-18 90-8 40-16 90-14 156 4v4H0z" fill="#6f8a4a"/>')
+    # stilt houses
+    def house(x, y, w=40):
+        return (f'<path d="M{x} {y}h{w}v-18H{x}z" fill="#b58a52" stroke="#5a3e1a" stroke-width=".7"/>'
+                f'<path d="M{x-4} {y-18}l{w/2+4} -14 {w/2+4} 14z" fill="#7a5a2a"/>'
+                f'<path d="M{x+4} {y}v10M{x+w-4} {y}v10M{x+w/2} {y}v10" stroke="#5a3e1a" stroke-width="1.4"/>'
+                f'<rect x="{x+w/2-5}" y="{y-12}" width="10" height="12" fill="#5a3e1a"/>')
+    b.append(house(14, 92) + house(176, 90, 46))
+    # wedding pavilion with garlands, struck
+    b.append('<path d="M70 104V70h80v34" fill="#f1e2c4" stroke="#7a5a2a"/><path d="M64 70l46-20 46 20z" fill="#c0392b"/>')
+    b.append('<path d="M72 74q8 6 16 0t16 0 16 0 16 0 12 0" fill="none" stroke="#e5c158" stroke-width="2"/>'
+             '<g fill="#e94f8a">' + "".join(f'<circle cx="{76+i*8}" cy="77" r="1.8"/>' for i in range(9)) + "</g>")
+    b.append(smoke(96, 54, 1.2, "#555", .8) + flame(104, 74, 1.0) + flame(122, 78, .8))
+    # jet
+    b.append('<g transform="translate(150,14)"><path d="M0 8l40-4 12 4-12 4z" fill="#3a3a3a"/><path d="M20 6l-10-10h5l14 10M20 10l-10 10h5l14-10" fill="#3a3a3a"/></g>')
+    b.append('<path d="M150 26c-20 4-34 14-42 28" stroke="#888" stroke-width="1" stroke-dasharray="3 3" fill="none"/>')
+    # people fleeing
+    b.append(person(30, 126, 1.1, "#c0392b", "#333", "#a87850") + person(44, 126, 1.0, "#e5c158", "#333", "#c99a72")
+             + person(196, 126, 1.1, "#2f5d8a", "#333", "#a87850", arm="up") + person(212, 126, .8, "#e94f8a", "#333", "#c99a72"))
+    b.append('<text x="6" y="22" font-size="7" font-weight="900" fill="#fff">MOE BYE</text>')
+    return svg("mm", "".join(b), ("#c97c4a", "#f1cfa0"))
+
+
+# --------------------------------------------------------------------------- 12 Black Friday
+def blackfriday():
+    b = ['<path d="M0 108h246v24H0z" fill="#9aa1a8"/>']
+    # store front
+    b.append('<rect x="8" y="30" width="132" height="78" fill="#20232b"/><rect x="8" y="22" width="132" height="14" fill="#111"/>'
+             '<text x="74" y="32.5" text-anchor="middle" font-size="9" font-weight="900" fill="#f4c96b">BLACK FRIDAY SALE</text>')
+    b.append('<rect x="16" y="42" width="52" height="40" fill="#3c4a5c"/><rect x="80" y="42" width="52" height="40" fill="#3c4a5c"/>'
+             '<text x="42" y="66" text-anchor="middle" font-size="13" font-weight="900" fill="#e94f4f">-50%</text>'
+             '<text x="106" y="66" text-anchor="middle" font-size="13" font-weight="900" fill="#e94f4f">-40%</text>')
+    # shoppers with bags
+    def shopper(x, c, bag):
+        return person(x, 128, 1.15, c, "#333", ["#e0b48c", "#a87850", "#c99a72"][int(x) % 3]) + \
+            f'<rect x="{x+5}" y="112" width="7" height="8" fill="{bag}"/><path d="M{x+6} 112q2.5-3 5 0" stroke="#333" fill="none"/>'
+    b.append(shopper(24, "#6b3fa0", "#e94f4f") + shopper(46, "#2f5d8a", "#f4c96b") + shopper(98, "#c0392b", "#2fae5f") + shopper(120, "#1f8a4c", "#e94f4f"))
+    # giant phone with cart
+    b.append('<rect x="160" y="10" width="62" height="98" rx="8" fill="#111"/><rect x="164" y="18" width="54" height="80" rx="3" fill="#f6f3ff"/>')
+    b.append('<path d="M176 40h4l4 14h16l4-10h-22" fill="none" stroke="#6b3fa0" stroke-width="2" stroke-linejoin="round"/>'
+             '<circle cx="186" cy="59" r="2" fill="#6b3fa0"/><circle cx="198" cy="59" r="2" fill="#6b3fa0"/>'
+             '<text x="191" y="76" text-anchor="middle" font-size="11" font-weight="900" fill="#141414">$13.1bn</text>'
+             '<text x="191" y="86" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1f8a4c">ONLINE +11.1%</text>'
+             '<rect x="170" y="89" width="42" height="6" rx="3" fill="#6b3fa0"/>')
+    # delivery van with boxes
+    b.append('<rect x="200" y="100" width="42" height="18" rx="2" fill="#f4f4f4" stroke="#555" stroke-width=".7"/><circle cx="208" cy="120" r="4" fill="#222"/><circle cx="234" cy="120" r="4" fill="#222"/>'
+             '<rect x="146" y="112" width="12" height="10" fill="#c9a26a" stroke="#7a5a2a" stroke-width=".6"/><rect x="152" y="104" width="10" height="8" fill="#c9a26a" stroke="#7a5a2a" stroke-width=".6"/>')
+    b.append('<text x="4" y="129" font-size="6.5" font-weight="900" fill="#fff">USA</text>')
+    return svg("bf", "".join(b), ("#f0d9e6", "#fbf2f6"))
+
+
+RICH.update({
+    "libertadores": libertadores(),
+    "tbilisi": tbilisi(),
+    "myanmar": myanmar(),
+    "blackfriday": blackfriday(),
+})
