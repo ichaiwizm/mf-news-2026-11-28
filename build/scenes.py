@@ -15,15 +15,15 @@ SCENES = {
     # Russian drone over Ukrainian town / Ukrainian strike on refinery: drone + burning refinery
     "ukraine": wrap(
         '<path d="M0 58h120" stroke="#555" stroke-width="1.2"/>'
-        '<path d="M64 58V38h6v20M74 58V30h7v28M86 58V42h14v16" fill="#9aa5ae" stroke="#333" stroke-width=".8"/>'
-        '<path d="M90 42c-2-8 4-10 2-18 5 4 8 9 6 18z" fill="#e8742c"/><path d="M93 42c0-5 2-6 2-10 2 3 3 6 2 10z" fill="#f4c96b"/>'
-        '<path d="M70 26c6-10 20-14 30-8-10-2-22 2-30 8z" fill="#888" opacity=".6"/>'
-        '<g transform="translate(14,14)"><path d="M0 8l14-3 14 3-14 3z" fill="#333"/><path d="M12 2h4v12h-4z" fill="#333"/>'
-        '<path d="M-2 8h-4" stroke="#333" stroke-width="2"/></g>'
-        '<path d="M44 22l12 10" stroke="#b3202e" stroke-width="1.2" stroke-dasharray="2 2"/>'
-        '<path d="M6 58V44h10v14M18 58V48h8v10M28 58V40h10v18" fill="#cfd6dc" stroke="#333" stroke-width=".8"/>'
-        '<text x="4" y="64" font-size="6" font-weight="700" fill="#333">NIZHYN</text>'
-        '<text x="74" y="64" font-size="6" font-weight="700" fill="#333">REFINERY</text>'
+        '<path d="M8 58V36h18v22M30 58V28h20v22M54 58V40h14v18" fill="#cfd6dc" stroke="#333" stroke-width=".8"/>'
+        '<path d="M74 58V34h8l3 6 4-4 3 8 4-2v16z" fill="#b9b2a6" stroke="#333" stroke-width=".8"/>'
+        '<path d="M100 58V38h14v20" fill="#cfd6dc" stroke="#333" stroke-width=".8"/>'
+        '<path d="M80 34c-4-8 2-12 6-10 2-8 12-8 14-2 6-2 10 4 6 8" fill="#8a8a8a" opacity=".55"/>'
+        '<path d="M84 40c-1-4 2-6 3-9 2 3 3 6 2 9z" fill="#e8742c"/>'
+        '<path d="M12 40h4v4h-4zM19 40h4v4h-4zM34 32h4v4h-4zM42 32h4v4h-4zM34 40h4v4h-4zM42 40h4v4h-4z" fill="#8aa4b8"/>'
+        '<g transform="translate(40,6)"><path d="M0 8l14-3 14 3-14 3z" fill="#333"/><path d="M12 2h4v12h-4z" fill="#333"/></g>'
+        '<path d="M66 18l14 14" stroke="#b3202e" stroke-width="1.2" stroke-dasharray="2 2"/>'
+        '<text x="4" y="64.5" font-size="6" font-weight="800" fill="#333">NIZHYN, CHERNIHIV REGION</text>'
     ),
     # Gaza clinic struck
     "gaza": wrap(
@@ -176,4 +176,23 @@ SCENES["crete"] = wrap(
     + '<path d="M4 58c4-2 6 2 10 0s6 2 10 0M64 60c4-2 6 2 10 0s6 2 10 0" fill="none" stroke="#fff" stroke-width=".8"/>'
     '<text x="96" y="20" text-anchor="middle" font-size="7" font-weight="800" fill="#333">CRETE</text>'
     '<text x="4" y="12" font-size="7" font-weight="800" fill="#1f5fa8">1,100+ IN 2 DAYS</text>'
+)
+
+SCENES["taiwan"] = wrap(
+    '<path d="M0 60h120" stroke="#555" stroke-width="1.2"/>'
+    '<rect x="2" y="44" width="9" height="16" fill="#c7d2dc"/><rect x="34" y="48" width="10" height="12" fill="#c7d2dc"/>'
+    '<path d="M16 60V24h3v-4h-2l4-14 4 14h-2v4h3v36z" fill="#5d7183"/>'
+    '<path d="M14 30h14l-1 3H15zM14 37h14l-1 3H15zM14 44h14l-1 3H15zM14 51h14l-1 3H15z" fill="#7d90a2"/>'
+    '<g transform="translate(46,30)"><rect x="0" y="12" width="22" height="18" rx="1.5" fill="#fff" stroke="#222" stroke-width="1.2"/>'
+    '<rect x="5" y="15" width="12" height="2.4" fill="#222"/>'
+    '<g transform="rotate(-8 11 6)"><rect x="5" y="-2" width="11" height="14" fill="#fff" stroke="#222" stroke-width=".9"/>'
+    '<path d="M7 4l2 2 4-4" fill="none" stroke="#b3202e" stroke-width="1.4"/></g></g>'
+    + "".join(
+        f'<rect x="{74 + (i % 6) * 7.4:.1f}" y="{14 + (i // 6) * 7.4:.1f}" width="6.2" height="6.2" rx="1" '
+        f'fill="{"#1d4fa0" if i < 11 else ("#1f8a4c" if i < 21 else "#888")}"/>'
+        for i in range(22)
+    )
+    + '<text x="74" y="51" font-size="6.4" font-weight="900" fill="#1d4fa0">KMT 11</text>'
+    '<text x="98" y="51" font-size="6.4" font-weight="900" fill="#1f8a4c">DPP 10</text>'
+    '<text x="74" y="9" font-size="6" font-weight="800" fill="#333">22 CHIEFS</text>'
 )
