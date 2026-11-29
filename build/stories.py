@@ -1,255 +1,251 @@
 """The day's stories: Saturday 28 November 2026. Every item happened, or was first reported, that day.
 
-Sources checked during research: AP, Reuters, AFP, BBC, Al Jazeera, The Guardian, ABC News (Australia), DW,
-France 24, Times of Israel, Anadolu, Dhaka Tribune, Daily News Egypt, CNN/NBC/KTLA (USGS data), Adobe Analytics,
-ESPN, Sky Sports, NASA, Wikipedia Current Events portal (28 Nov 2026).
+Each item was re-checked on 29 Nov 2026 against reports dated 28 Nov (AP, Reuters, AFP, BBC, Al Jazeera, Guardian,
+ABC Australia, Focus Taiwan, France 24, Euronews, CNN, Times of Israel, Anadolu, Daily Star, Dawn/India TV, Korea Herald,
+Xinhua, Irrawaddy, Bernama, Tengrinews, Radio Tamazuj, APS, Kyiv Independent, Adobe, USGS/KTLA, ESPN, NBC, F1, NASA).
+Items first reported earlier (Ukraine laser, UNHCR appeal, IRGC tanker mines, Indiana bank closure) were dropped.
 """
 
 KICKER = "THE WORLD IN ONE DAY · WORLD NEWS SUMMARY"
 MAST_LEFT = "DAILY WORLD BRIEF<br>Day 332 of 2026<br>ISO week 48"
-MAST_RIGHT = "37 dated stories<br>6 regions &middot; 16 fields"
+MAST_RIGHT = "{count} dated, sourced stories<br>11 regions &middot; 20 fields<br>10 drawn scenes &middot; map"
 DATEBAR = (
     "<span>SATURDAY, 28 NOVEMBER 2026</span>"
-    "<span>EVERY STORY HAPPENED OR WAS FIRST REPORTED ON 28.11.2026</span>"
-    "<span>EUROPE &middot; MIDEAST &middot; AFRICA &middot; ASIA-PACIFIC &middot; AMERICAS</span>"
+    "<span>DATE CHECK: EVERY STORY HAPPENED OR WAS FIRST REPORTED ON 28.11.2026</span>"
+    "<span>WORLD EDITION</span>"
 )
 FOOTER = (
-    "<span>Sources: AP &middot; Reuters &middot; AFP &middot; BBC &middot; Al Jazeera &middot; Guardian &middot; ABC Australia &middot; "
-    "DW &middot; Times of Israel &middot; USGS &middot; Adobe &middot; ESPN &middot; NASA</span>"
-    "<span>Date check: Sat 28 Nov 2026 = day 332, week 48</span>"
+    "<span>Sources: AP &middot; Reuters &middot; AFP &middot; BBC &middot; Al Jazeera &middot; Guardian &middot; ABC (Aus) &middot; "
+    "Focus Taiwan &middot; France 24 &middot; Euronews &middot; CNN &middot; Times of Israel &middot; Korea Herald &middot; Xinhua &middot; Irrawaddy &middot; ESPN &middot; USGS</span>"
+    "<span>Sat 28 Nov 2026 = day 332, week 48</span>"
 )
 
 REGION_LABELS = {
-    "Europe": "Europe",
-    "Middle East": "Middle East",
-    "Africa": "Africa",
-    "Asia-Pacific": "Asia-Pacific",
-    "Americas": "Americas",
-    "World": "World & Science",
+    "Caucasus & Central Asia": "Caucasus & C. Asia",
+    "World": "Markets & Science",
 }
 
-LAYOUT = {"toph": 318, "leadw": 404, "illh": 150, "maph": 262}
+LAYOUT = {"toph": 286, "leadw": 392, "illh": 112, "maph": 266, "sch": 64}
+MAP_VIEW = (20, 212)  # map units: from lat ~65N down to ~46S
 
 LEAD = {
     "n": 1,
-    "region": "Asia-Pacific",
-    "kicker": "No. 1 · LEAD · TAIWAN · LOCAL ELECTIONS",
-    "head": "Taiwan votes: opposition KMT keeps 12 of 22 local governments",
+    "region": "East Asia",
+    "kicker": "No. 1 · LEAD · TAIWAN LOCAL ELECTIONS",
+    "head": "Taiwan votes: ruling DPP doubles its local wins, KMT keeps Taipei",
     "body": (
-        "<b>Taipei &mdash;</b> About 11,000 posts were filled across 22 cities and counties. The Kuomintang won "
-        "12 councils and the ruling DPP 10, up on its last result; KMT mayor <b>Chiang Wan-an</b> is re-elected in Taipei. "
-        "A test for President Lai before 2028."
+        "About 11,000 posts filled. The DPP won 10 city and county chiefs, up from 5 in 2022, its best result in a decade; "
+        "the opposition KMT took 11, plus 1 backed independent. Mayor <b>Chiang Wan-an</b> (KMT) re-elected in Taipei with 53.7%. A key test for President Lai Ching-te before the 2028 race."
     ),
     "lon": 121.5,
     "lat": 25.0,
-    "off": (8, 8),
+    "off": (8, 6),
 }
 
 STORIES = [
     # ---------------- Europe
-    {"n": 2, "region": "Europe", "icon": "missile", "lon": 31.9, "lat": 51.05, "off": (10, -9),
-     "head": "Russia and Ukraine trade energy strikes.",
-     "detail": "Russian drones kill at least 10 civilians, 7 in Nizhyn; Ukraine hits Novoshakhtinsk refinery."},
-    {"n": 3, "region": "Europe", "icon": "energy", "lon": 30.5, "lat": 50.4, "off": (14, 2),
-     "head": "Ukraine laser downs a jet drone, a first.",
-     "detail": "“Blysk” system not yet ready for mass use, developer says."},
-    {"n": 4, "region": "Europe", "icon": "protest", "lon": 19.8, "lat": 41.3, "off": (2, 10),
-     "head": "Albania: thousands demand PM Rama quit.",
-     "detail": "Independence Day rally in Tirana; tear gas, 30 hurt, 3 arrested."},
-    {"n": 5, "region": "Europe", "icon": "religion", "lon": 12.45, "lat": 41.9, "off": (-8, 11),
-     "head": "Pope Leo XIV urges dialogue.",
-     "detail": "Addresses St Augustine conference at the Vatican."},
-    {"n": 6, "region": "Europe", "icon": "football", "lon": -2.29, "lat": 53.46, "off": (-12, -14),
-     "head": "Football upsets.",
-     "detail": "Brentford win 4-0 at Man Utd; Alavés beat Real Madrid 2-1; 10-man Bayern 0-0 Hamburg; Inter 4-0 Genoa."},
-    {"n": 7, "region": "Europe", "icon": "tennis", "lon": 11.34, "lat": 44.49, "off": (-4, -12),
-     "head": "Spain beat GB 2-0 in Davis Cup semi.",
-     "detail": "Alcaraz wins; final v hosts Italy in Bologna."},
-    {"n": 8, "region": "Europe", "icon": "rugby", "lon": -0.34, "lat": 51.46, "off": (-20, -1),
-     "head": "New Zealand beat England 26-8",
-     "detail": "at Twickenham."},
-    # ---------------- Africa
-    {"n": 9, "region": "Africa", "icon": "virus", "lon": 23.6, "lat": -3.0,
-     "head": "DR Congo Ebola deaths pass 6,000.",
-     "detail": "12,254 confirmed cases, health ministry data show."},
-    {"n": 10, "region": "Africa", "icon": "election", "lon": 3.06, "lat": 36.75, "off": (-8, 5),
-     "head": "Algeria local elections:", "detail": "24m voters; 21.9% turnout by 4pm."},
-    {"n": 11, "region": "Africa", "icon": "election", "lon": 7.5, "lat": 9.06,
-     "head": "Nigeria tests 2027 voting kit", "detail": "in all 8,838 wards."},
-    {"n": 12, "region": "Africa", "icon": "death", "lon": 27.5, "lat": -32.0,
-     "head": "S. Africa: state funeral", "detail": "for ex-deputy president Mlambo-Ngcuka, 71."},
-    {"n": 13, "region": "Africa", "icon": "politics", "lon": 31.6, "lat": 4.85,
-     "head": "South Sudan extends voter sign-up",
-     "detail": "to 5 Dec; ~1.3m registered."},
+    {"region": "Europe", "icon": "missile", "lon": 39.9, "lat": 47.8, "off": (8, -8),
+     "head": "Russia-Ukraine energy war:",
+     "detail": "Ukrainian drones hit Novoshakhtinsk refinery; Russian attacks kill 10 civilians in a day."},
+    {"region": "Europe", "icon": "protest", "lon": 19.8, "lat": 41.3, "off": (2, 9),
+     "head": "Albania: tear gas on anti-Rama rally,",
+     "detail": "Tirana, Independence Day; 30 hurt, 3 held."},
+    {"region": "Europe", "icon": "migration", "lon": 24.9, "lat": 35.2, "off": (-6, 11),
+     "head": "Greece: 1,100+ migrants reach Crete",
+     "detail": "in 2 days from Libya; 2 bodies found."},
+    {"region": "Europe", "icon": "oil", "lon": 1.43, "lat": 38.91, "off": (-12, 8),
+     "head": "Spain: capsized tanker with 7,000t diesel",
+     "detail": "off Ibiza to be towed to Cartagena."},
+    {"region": "Europe", "icon": "religion", "lon": 12.45, "lat": 41.9, "off": (-2, 9),
+     "head": "Pope Leo XIV", "detail": "urges dialogue at St Augustine conference."},
+    {"region": "Europe", "icon": "football", "lon": -2.29, "lat": 53.46, "off": (-12, -8),
+     "head": "Football shocks:",
+     "detail": "Brentford win 4-0 at Man Utd; Alavés beat Real Madrid 2-1; Inter 4-0 Genoa."},
+    {"region": "Europe", "icon": "tennis", "lon": 11.34, "lat": 44.49, "off": (0, -13),
+     "head": "Davis Cup: Spain beat GB 2-0;", "detail": "final v Italy."},
+    {"region": "Europe", "icon": "rugby", "lon": -0.34, "lat": 51.46, "off": (-14, 3),
+     "head": "Rugby: New Zealand 26-8 England."},
+    # ---------------- Caucasus & Central Asia
+    {"region": "Caucasus & Central Asia", "icon": "protest", "lon": 44.8, "lat": 41.7, "off": (-4, -9),
+     "head": "Georgia: tens of thousands rally for EU",
+     "detail": "in Tbilisi, 2 years into protests."},
+    {"region": "Caucasus & Central Asia", "icon": "storm", "lon": 76.9, "lat": 52.3,
+     "head": "Kazakhstan: storm alerts nationwide;",
+     "detail": "winds 30 m/s, border road shut."},
     # ---------------- Middle East
-    {"n": 14, "region": "Middle East", "icon": "conflict", "lon": 34.45, "lat": 31.5, "off": (-12, 4),
-     "head": "Gaza: strike kills two MSF clinic guards.",
-     "detail": "MSF says they were staff; Israel says Hamas members."},
-    {"n": 15, "region": "Middle East", "icon": "people", "lon": 35.2, "lat": 31.9, "off": (-9, -9),
-     "head": "West Bank settlers wound 6",
-     "detail": "and seize 3 homes near Ramallah."},
-    {"n": 16, "region": "Middle East", "icon": "politics", "lon": 35.2, "lat": 31.77, "off": (4, -14),
-     "head": "Israel: Netanyahu offers Eisenkot rotation",
-     "detail": "as premier; Eisenkot holds the mandate to form a government."},
-    {"n": 17, "region": "Middle East", "icon": "election", "lon": 35.3, "lat": 31.7, "off": (-2, 12),
-     "head": "8 nations urge Palestinian polls by March 2027.",
-     "detail": "UK, France, Canada, Australia and 4 others press the PA."},
-    {"n": 18, "region": "Middle East", "icon": "oil", "lon": 56.3, "lat": 26.6, "off": (9, 4),
-     "head": "Iran's IRGC says 2 tankers hit mines",
-     "detail": "near Hormuz; not independently confirmed."},
-    {"n": 19, "region": "Middle East", "icon": "diplomacy", "lon": 47.98, "lat": 29.37, "off": (-2, -11),
-     "head": "Iran denies Kuwait drone strike",
-     "detail": "that killed two Italian technicians."},
-    {"n": 20, "region": "Middle East", "icon": "ship", "lon": 48.2, "lat": 13.98, "off": (-6, 6),
-     "head": "Somali gunmen hijack ship off Yemen.",
-     "detail": "Panama-flagged Marsa Virgo seized near Balhaf."},
-    {"n": 21, "region": "Middle East", "icon": "racing", "lon": 51.45, "lat": 25.49, "off": (6, 10),
-     "head": "F1 Qatar: Russell on pole,",
-     "detail": "Antonelli 2nd; Mercedes front-row lockout."},
-    # ---------------- Asia-Pacific
-    {"n": 22, "region": "Asia-Pacific", "icon": "election", "lon": 144.96, "lat": -37.8,
-     "head": "Australia: Labor ousted in Victoria",
-     "detail": "after 12 years; Liberal Jess Wilson to be premier."},
-    {"n": 23, "region": "Asia-Pacific", "icon": "plane", "lon": 97.0, "lat": 20.5, "off": (-2, -9),
-     "head": "Myanmar junta airstrikes kill 60+", "detail": "over 3 days."},
-    {"n": 24, "region": "Asia-Pacific", "icon": "accident", "lon": 71.15, "lat": 34.87,
-     "head": "Afghan depot blast kills 10 students,", "detail": "110 hurt."},
-    {"n": 25, "region": "Asia-Pacific", "icon": "protest", "lon": 91.18, "lat": 23.46, "off": (-6, 8),
-     "head": "Bangladesh: Awami League, BNP clash;",
-     "detail": "police fire tear gas, homes of ex-MPs burned."},
-    # ---------------- Americas
-    {"n": 27, "region": "Americas", "icon": "quake", "lon": -118.4, "lat": 33.9, "off": (-12, 4),
-     "head": "M5.0 quake off Los Angeles,",
-     "detail": "~100 aftershocks; LAX windows break; no major injuries."},
-    {"n": 28, "region": "Americas", "icon": "shopping", "lon": -74.0, "lat": 40.7, "off": (15, -2),
-     "head": "Record US Black Friday:",
-     "detail": "$13.1bn spent online, up 11.1% (Adobe)."},
-    {"n": 29, "region": "Americas", "icon": "money", "lon": -87.57, "lat": 37.97, "off": (-6, -12),
-     "head": "Indiana's United Fidelity Bank shut,",
-     "detail": "$5.9bn assets: largest US bank failure since 2024."},
-    {"n": 30, "region": "Americas", "icon": "accident", "lon": -87.64, "lat": 14.53, "off": (-10, 4),
-     "head": "Honduras bus crash kills 9,", "detail": "injures 28."},
-    {"n": 31, "region": "Americas", "icon": "flood", "lon": -79.9, "lat": -2.2, "off": (-10, 0),
+    {"region": "Middle East", "icon": "missile", "lon": 46.7, "lat": 24.7, "off": (6, 6),
+     "head": "Saudis down Houthi missiles",
+     "detail": "aimed at Riyadh and Jazan."},
+    {"region": "Middle East", "icon": "conflict", "lon": 44.2, "lat": 15.35, "off": (-8, 3),
+     "head": "Yemen: Saudi-led strikes hit Sanaa,", "detail": "15 hurt; Mokha plant ablaze."},
+    {"region": "Middle East", "icon": "conflict", "lon": 34.45, "lat": 31.5, "off": (-10, 8),
+     "head": "Gaza: strike kills 2 MSF clinic guards;", "detail": "Israel says they were Hamas."},
+    {"region": "Middle East", "icon": "people", "lon": 35.2, "lat": 31.9, "off": (-13, -3),
+     "head": "West Bank: settlers wound 6,", "detail": "seize 3 homes."},
+    {"region": "Middle East", "icon": "politics", "lon": 35.2, "lat": 31.77, "off": (-3, -13),
+     "head": "Israel: Netanyahu offers Eisenkot", "detail": "first turn as PM in a unity deal."},
+    {"region": "Middle East", "icon": "election", "lon": 35.3, "lat": 31.7, "off": (3, 14),
+     "head": "8 nations urge Palestinian polls", "detail": "in early 2027."},
+    {"region": "Middle East", "icon": "diplomacy", "lon": 44.36, "lat": 33.31, "off": (3, -10),
+     "head": "Iran warns Iraq", "detail": "not to be “Trump's tool” over border closures."},
+    {"region": "Middle East", "icon": "law", "lon": 61.26, "lat": 26.63, "off": (4, -9),
+     "head": "Iran: gunmen kill Sunni cleric", "detail": "in Sistan-Baluchestan."},
+    {"region": "Middle East", "icon": "ship", "lon": 48.2, "lat": 13.98, "off": (2, 9),
+     "head": "Somali gunmen hijack ship", "detail": "Marsa Virgo off Yemen."},
+    {"region": "Middle East", "icon": "racing", "lon": 51.45, "lat": 25.49, "off": (8, 4),
+     "head": "F1 Qatar: Russell on pole."},
+    # ---------------- Africa
+    {"region": "Africa", "icon": "virus", "lon": 23.6, "lat": -3.0,
+     "head": "DR Congo Ebola deaths pass 6,000;", "detail": "12,254 cases."},
+    {"region": "Africa", "icon": "election", "lon": 3.06, "lat": 36.75, "off": (0, 12),
+     "head": "Algeria local polls:", "detail": "34.5% turnout at close."},
+    {"region": "Africa", "icon": "election", "lon": 7.5, "lat": 9.06,
+     "head": "Nigeria tests 2027 voting kit", "detail": "in 8,838 wards."},
+    {"region": "Africa", "icon": "conflict", "lon": 45.2, "lat": 4.74, "off": (6, 4),
+     "head": "Somalia: strikes kill 2 al-Shabaab chiefs."},
+    {"region": "Africa", "icon": "politics", "lon": 31.6, "lat": 4.85,
+     "head": "South Sudan extends voter sign-up", "detail": "to 5 Dec."},
+    {"region": "Africa", "icon": "death", "lon": 27.5, "lat": -32.0,
+     "head": "S. Africa: state funeral", "detail": "for ex-deputy president Mlambo-Ngcuka."},
+    # ---------------- East Asia
+    {"region": "East Asia", "icon": "diplomacy", "lon": 126.98, "lat": 37.57, "off": (-9, -6),
+     "head": "Seoul watches for Kim trip to China", "detail": "to meet Xi."},
+    {"region": "East Asia", "icon": "tech", "lon": 129.11, "lat": 37.52, "off": (8, -2),
+     "head": "S. Korea breaks ground on AI hub:", "detail": "up to $89.8bn, 2.4 GW."},
+    {"region": "East Asia", "icon": "plane", "lon": 113.58, "lat": 22.27, "off": (-8, 6),
+     "head": "China's J-35A stealth jet", "detail": "lands at Zhuhai for air show."},
+    # ---------------- South Asia
+    {"region": "South Asia", "icon": "accident", "lon": 71.15, "lat": 34.87, "off": (-6, -6),
+     "head": "Afghanistan: depot blast kills 10 students,", "detail": "110 hurt."},
+    {"region": "South Asia", "icon": "protest", "lon": 91.18, "lat": 23.46, "off": (-2, 9),
+     "head": "Bangladesh: Awami-BNP clashes;", "detail": "ex-MPs' homes burned."},
+    {"region": "South Asia", "icon": "trophy", "lon": 77.41, "lat": 23.26, "off": (-4, 8),
+     "head": "Hockey: India women beat China 3-1", "detail": "for Asian title."},
+    # ---------------- Southeast Asia
+    {"region": "Southeast Asia", "icon": "plane", "lon": 97.0, "lat": 19.85, "off": (-4, -3),
+     "head": "Myanmar: airstrike on wedding kills 21;", "detail": "60+ dead in 3 days."},
+    {"region": "Southeast Asia", "icon": "election", "lon": 110.35, "lat": 1.55,
+     "head": "Malaysia: Sarawak's GPS wins 29 seats unopposed."},
+    # ---------------- Oceania
+    {"region": "Oceania", "icon": "election", "lon": 144.96, "lat": -37.8,
+     "head": "Australia: Labor ousted in Victoria", "detail": "after 12 years; Jess Wilson to be premier."},
+    # ---------------- North America
+    {"region": "North America", "icon": "quake", "lon": -118.4, "lat": 33.9, "off": (-10, 4),
+     "head": "M5.0 quake off Los Angeles;", "detail": "80+ aftershocks, LAX windows broken."},
+    {"region": "North America", "icon": "shopping", "lon": -74.0, "lat": 40.7, "off": (12, -2),
+     "head": "Record Black Friday:", "detail": "$13.1bn spent online in US, +11.1%."},
+    {"region": "North America", "icon": "music", "lon": -118.78, "lat": 34.03, "off": (-8, -9),
+     "head": "Beach Boys' Mike Love dies at 85."},
+    {"region": "North America", "icon": "football", "lon": -87.55, "lat": 33.2, "off": (-2, 9),
+     "head": "Auburn stun No. 6 Alabama 30-23."},
+    {"region": "North America", "icon": "snow", "lon": -72.8, "lat": 43.6, "off": (0, -11),
+     "head": "Skiing: Robinson (NZ) beats Shiffrin."},
+    # ---------------- Latin America
+    {"region": "Latin America", "icon": "trophy", "lon": -56.16, "lat": -34.9, "off": (9, 2),
+     "head": "Palmeiras win 4th Libertadores,", "detail": "1-0 v Estudiantes in Montevideo."},
+    {"region": "Latin America", "icon": "law", "lon": -59.5, "lat": -51.7, "off": (12, -10),
+     "head": "Falklands oil: court rejects Argentina,", "detail": "18-3."},
+    {"region": "Latin America", "icon": "law", "lon": -57.58, "lat": -25.28, "off": (-9, 3),
+     "head": "Paraguay: ex-minister held", "detail": "over Ueno Bank collapse."},
+    {"region": "Latin America", "icon": "flood", "lon": -79.9, "lat": -2.2, "off": (-9, 0),
      "head": "El Niño floods hit Ecuador, Peru;", "detail": "34 dead in Ecuador."},
-    {"n": 32, "region": "Americas", "icon": "law", "lon": -59.5, "lat": -51.7, "off": (12, -14),
-     "head": "Falklands oil: ITLOS rejects Argentina,",
-     "detail": "18-3 vote lets UK-licensed Sea Lion project go on."},
-    {"n": 33, "region": "Americas", "icon": "trophy", "lon": -46.6, "lat": -23.5, "off": (8, 4),
-     "head": "Palmeiras win 4th Copa Libertadores,",
-     "detail": "1-0 v Estudiantes."},
-    {"n": 34, "region": "Americas", "icon": "football", "lon": -87.55, "lat": 33.2, "off": (-4, 10),
-     "head": "Auburn stun No. 6 Alabama 30-23",
-     "detail": "in the Iron Bowl."},
-    {"n": 35, "region": "Americas", "icon": "music", "lon": -118.78, "lat": 34.03, "off": (-9, -9),
-     "head": "Beach Boys co-founder Mike Love dies at 85."},
-    {"n": 36, "region": "Americas", "icon": "snow", "lon": -72.8, "lat": 43.6, "off": (2, -16),
-     "head": "Skiing: NZ's Robinson beats Shiffrin",
-     "detail": "by 0.11s in Killington giant slalom."},
-    # ---------------- World & science
-    {"n": 38, "region": "World", "icon": "people", "lon": 6.14, "lat": 46.2, "off": (-24, 9),
-     "head": "UNHCR seeks $7.1bn for 2027;",
-     "detail": "117.8m people forcibly displaced."},
-    {"n": 39, "region": "World", "icon": "space", "lon": -80.6, "lat": 28.4, "off": (8, 6),
-     "head": "Cygnus NG-25 cargo craft at the pad",
-     "detail": "for Sunday's ISS launch with ~5 t of supplies (NASA)."},
+    {"region": "Latin America", "icon": "accident", "lon": -87.64, "lat": 14.53, "off": (-9, 4),
+     "head": "Honduras bus crash kills 9."},
+    {"region": "Latin America", "icon": "snow", "lon": -99.13, "lat": 19.43, "off": (-9, -3),
+     "head": "Mexico: first winter storm,", "detail": "sleet near capital."},
+    {"region": "Latin America", "icon": "boxing", "lon": -66.11, "lat": 18.47, "off": (8, -3),
+     "head": "Boxing great Alfredo Escalera dies, 74."},
+    # ---------------- Markets & science
+    {"region": "World", "icon": "money", "lon": None, "lat": None,
+     "head": "Bitcoin slips below $60,000,", "detail": "~20% down in November."},
+    {"region": "World", "icon": "space", "lon": -80.6, "lat": 28.4, "off": (9, 5),
+     "head": "Space: Falcon 9 launch scrubbed;", "detail": "Cygnus NG-25 set for ISS run."},
 ]
 
-COLUMNS = [["Europe", "World"], ["Middle East"], ["Asia-Pacific", "Africa"], ["Americas"]]
+COLUMNS = [
+    ["Europe", "Caucasus & Central Asia"],
+    ["Middle East", "Oceania", "World"],
+    ["East Asia", "South Asia", "Southeast Asia", "North America"],
+    ["Africa", "Latin America"],
+]
 
 # number the stories in reading order (lead = 1, then column by column)
 _order = [r for c in COLUMNS for r in c]
-STORIES.sort(key=lambda st: (_order.index(st["region"]), st["n"]))
+STORIES.sort(key=lambda st: _order.index(st["region"]))
 for _i, _st in enumerate(STORIES):
     _st["n"] = _i + 2
+MAST_RIGHT = MAST_RIGHT.format(count=len(STORIES) + 1)
+
+
+def num_of(head_start):
+    return next(s["n"] for s in STORIES if s["head"].startswith(head_start))
+
 
 NUMBERS = [
     ("M5.0", "quake off Los Angeles"),
-    ("6,025", "Ebola deaths in DR Congo"),
-    ("$13.1bn", "US Black Friday online sales"),
-    ("12 v 10", "KMT v DPP, Taiwan"),
-    ("60+", "killed by Myanmar airstrikes"),
-    ("18–3", "ITLOS vote on Falklands oil"),
+    ("6,025", "Ebola deaths, DR Congo"),
+    ("$13.1bn", "US Black Friday online"),
+    ("5 → 10", "DPP local posts, Taiwan"),
+    ("1,100+", "migrants reach Crete"),
+    ("21", "killed at Myanmar wedding"),
+    ("<$60k", "Bitcoin price"),
 ]
 
-MAP_EXTRA = ""
+SCENE_STRIP = [
+    ("ukraine", num_of("Russia-Ukraine"), "Drones hit refinery"),
+    ("riyadh", num_of("Saudis down"), "Missiles downed over Riyadh"),
+    ("gaza", num_of("Gaza:"), "Gaza City clinic struck"),
+    ("crete", num_of("Greece:"), "Migrant boats reach Crete"),
+    ("ebola", num_of("DR Congo"), "Ebola toll passes 6,000"),
+    ("victoria", num_of("Australia:"), "Victoria changes government"),
+    ("quake", num_of("M5.0"), "Quake shakes L.A."),
+    ("trophy", num_of("Palmeiras"), "Palmeiras' 4th Libertadores"),
+]
 
-LEAD_SVG = """<svg viewBox="0 0 404 150" width="404" height="150" xmlns="http://www.w3.org/2000/svg">
-<rect width="404" height="150" fill="#f3efe6"/>
-<circle cx="70" cy="40" r="18" fill="#f4c96b"/>
-<g fill="#b9c3cc">
- <rect x="0" y="96" width="22" height="40"/><rect x="24" y="84" width="18" height="52"/><rect x="44" y="104" width="26" height="32"/>
- <rect x="120" y="92" width="20" height="44"/><rect x="142" y="102" width="24" height="34"/>
-</g>
+SCORE_BOX = (
+    '<div class="sc" style="margin-top:4px"><div class="art" style="height:46px">'
+    '<svg viewBox="0 0 246 46" width="100%" height="46" xmlns="http://www.w3.org/2000/svg" font-family="Inter">'
+    '<rect width="246" height="46" fill="#1d5a36"/><path d="M0 40h246" stroke="#fff" stroke-opacity=".4"/>'
+    '<rect x="26" y="4" width="194" height="26" rx="3" fill="#111" stroke="#f4c96b"/>'
+    '<text x="100" y="22" text-anchor="end" font-size="11" font-weight="800" fill="#fff">MAN UTD</text>'
+    '<text x="123" y="23" text-anchor="middle" font-size="14" font-weight="900" fill="#f4c96b">0-4</text>'
+    '<text x="146" y="22" font-size="11" font-weight="800" fill="#fff">BRENTFORD</text>'
+    '<text x="123" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">OLD TRAFFORD &#183; FIRST WIN THERE SINCE 1937</text>'
+    '</svg></div></div>'
+)
+EXTRAS = {0: SCORE_BOX}
+
+_sq = lambda x, y, c: f'<rect x="{x}" y="{y}" width="15" height="15" rx="2" fill="{c}"/>'
+_grid = "".join(
+    _sq(i % 11 * 18, i // 11 * 18, "#1d4fa0" if i < 11 else ("#1f8a4c" if i < 21 else "#888"))
+    for i in range(22)
+)
+
+LEAD_SVG = f"""<svg viewBox="0 0 392 112" width="392" height="112" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+<rect width="392" height="112" fill="#f3efe6"/>
+<circle cx="40" cy="26" r="13" fill="#f4c96b"/>
+<g fill="#b9c3cc"><rect x="0" y="70" width="18" height="34"/><rect x="20" y="62" width="14" height="42"/><rect x="96" y="66" width="18" height="38"/><rect x="116" y="76" width="16" height="28"/></g>
 <g fill="#5d7183">
- <path d="M90 136 V60 h6 v-8 h-4 l8-30 8 30 h-4 v8 h6 v76z"/>
- <path d="M86 70h28l-3 6h-22zM86 82h28l-3 6h-22zM86 94h28l-3 6h-22zM86 106h28l-3 6h-22zM86 118h28l-3 6h-22z" fill="#7d90a2"/>
- <rect x="99" y="8" width="2" height="16"/>
+ <path d="M58 104V44h5v-6h-3l6-22 6 22h-3v6h5v60z"/>
+ <path d="M55 52h22l-2 5H57zM55 62h22l-2 5H57zM55 72h22l-2 5H57zM55 82h22l-2 5H57zM55 92h22l-2 5H57z" fill="#7d90a2"/>
+ <rect x="65" y="4" width="2" height="12"/>
 </g>
-<text x="100" y="146" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="#333">TAIPEI</text>
-<rect x="0" y="136" width="200" height="2" fill="#5d7183"/>
-<g transform="translate(176,52)">
- <rect x="0" y="34" width="62" height="48" rx="3" fill="#fff" stroke="#222" stroke-width="2.2"/>
- <rect x="14" y="40" width="34" height="5" rx="2" fill="#222"/>
- <text x="31" y="68" text-anchor="middle" font-family="Inter" font-weight="900" font-size="12" fill="#222">VOTE</text>
- <g transform="rotate(-8 31 20)"><rect x="18" y="4" width="26" height="34" fill="#fff" stroke="#222" stroke-width="1.6"/>
- <path d="M23 14l4 4 8-9" fill="none" stroke="#b3202e" stroke-width="2.4"/><path d="M23 26h16M23 31h12" stroke="#999" stroke-width="1.4"/></g>
- <path d="M44 0c6 2 10 6 10 12l-4 14c-1 3-5 3-6 0l-2-8" fill="#e2b48c" stroke="#222" stroke-width="1.6"/>
+<rect x="0" y="104" width="140" height="8" fill="#5d7183"/>
+<text x="66" y="111" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">TAIPEI</text>
+<g transform="translate(140,30)">
+ <rect x="0" y="26" width="48" height="38" rx="3" fill="#fff" stroke="#222" stroke-width="2"/>
+ <rect x="11" y="31" width="26" height="4" rx="2" fill="#222"/>
+ <text x="24" y="54" text-anchor="middle" font-weight="900" font-size="10" fill="#222">VOTE</text>
+ <g transform="rotate(-8 24 14)"><rect x="13" y="2" width="21" height="27" fill="#fff" stroke="#222" stroke-width="1.4"/>
+ <path d="M17 11l3 3 7-7" fill="none" stroke="#b3202e" stroke-width="2.2"/></g>
 </g>
-<g transform="translate(256,8)" font-family="Inter">
- <text x="0" y="10" font-size="11" font-weight="800" fill="#222">22 LOCAL GOV'TS</text>
- <g id="blue">
-  <rect x="0" y="18" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="23" y="18" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="46" y="18" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="69" y="18" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="92" y="18" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="115" y="18" width="20" height="20" rx="3" fill="#1d4fa0"/>
-  <rect x="0" y="41" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="23" y="41" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="46" y="41" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="69" y="41" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="92" y="41" width="20" height="20" rx="3" fill="#1d4fa0"/><rect x="115" y="41" width="20" height="20" rx="3" fill="#1d4fa0"/>
- </g>
- <g>
-  <rect x="0" y="72" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="23" y="72" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="46" y="72" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="69" y="72" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="92" y="72" width="20" height="20" rx="3" fill="#1f8a4c"/>
-  <rect x="0" y="95" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="23" y="95" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="46" y="95" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="69" y="95" width="20" height="20" rx="3" fill="#1f8a4c"/><rect x="92" y="95" width="20" height="20" rx="3" fill="#1f8a4c"/>
- </g>
- <text x="0" y="130" font-size="12" font-weight="900" fill="#1d4fa0">KMT 12</text>
- <text x="62" y="130" font-size="12" font-weight="900" fill="#1f8a4c">DPP 10</text>
+<g transform="translate(196,10)">
+ <text x="0" y="9" font-size="10" font-weight="900" fill="#222">22 CITY &amp; COUNTY CHIEFS</text>
+ <g transform="translate(0,16)">{_grid}</g>
+ <text x="0" y="66" font-size="11" font-weight="900" fill="#1d4fa0">KMT 11</text>
+ <text x="52" y="66" font-size="11" font-weight="900" fill="#1f8a4c">DPP 10</text>
+ <text x="104" y="66" font-size="11" font-weight="900" fill="#666">IND 1</text>
+ <text x="0" y="84" font-size="9.5" font-weight="700" fill="#333">DPP in 2022: 5 &#8594; now 10</text>
+ <text x="0" y="97" font-size="9.5" font-weight="700" fill="#333">Taipei: Chiang 53.7% v Shen 45.7%</text>
 </g>
 </svg>"""
-
-
-QUAKE_SCENE = """<div class="scene"><svg viewBox="0 0 246 92" width="100%" height="92" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
-<rect width="246" height="92" fill="#f6f3ec"/>
-<g transform="translate(6,8)">
- <rect x="0" y="0" width="112" height="76" rx="4" fill="#fff" stroke="#333" stroke-width="1.4"/>
- <path d="M4 44h14l4-6 4 10 5-26 6 40 5-34 5 22 4-12 4 8 6-4h47" fill="none" stroke="#b3202e" stroke-width="1.8" stroke-linejoin="round"/>
- <text x="8" y="16" font-size="15" font-weight="900" fill="#141414">M5.0</text>
- <text x="104" y="16" text-anchor="end" font-size="9" font-weight="700" fill="#555">USGS</text>
- <text x="8" y="70" font-size="9" font-weight="700" fill="#333">~100 aftershocks</text>
-</g>
-<g transform="translate(128,8)">
- <path d="M0 76h112" stroke="#333" stroke-width="1.4"/>
- <path d="M6 76V40h20v36M30 76V22h22v54M56 76V46h14v30M74 76V30h18v46M96 76V50h12v26" fill="#dfe5ea" stroke="#333" stroke-width="1.2"/>
- <path d="M34 28h5v5h-5zM43 28h5v5h-5zM34 38h5v5h-5zM43 38h5v5h-5zM78 36h4v4h-4zM85 36h4v4h-4zM78 46h4v4h-4z" fill="#8aa4b8"/>
- <path d="M40 54l3 4-2 4 4 4-2 4" fill="none" stroke="#b3202e" stroke-width="1.4"/>
- <path d="M2 14c3-3 5 3 8 0M98 10c3-3 5 3 8 0M14 4c3-3 5 3 8 0" fill="none" stroke="#b3202e" stroke-width="1.2"/>
- <text x="56" y="10" text-anchor="middle" font-size="9" font-weight="800" fill="#333">LOS ANGELES</text>
-</g></svg><div class="cap">No. 28 &middot; M5.0 QUAKE SHAKES L.A.</div></div>"""
-
-SHOP_SCENE = """<div class="scene"><svg viewBox="0 0 246 54" width="100%" height="48" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
-<rect width="246" height="54" fill="#f6f3ec"/>
-<g transform="translate(8,4) scale(.92)">
- <rect x="0" y="0" width="70" height="44" rx="3" fill="#fff" stroke="#333" stroke-width="1.4"/>
- <path d="M-6 48h82" stroke="#333" stroke-width="2"/>
- <path d="M20 14h4l4 14h16l4-10H26" fill="none" stroke="#6b3fa0" stroke-width="1.8" stroke-linejoin="round"/>
- <circle cx="30" cy="33" r="2.2" fill="#6b3fa0"/><circle cx="42" cy="33" r="2.2" fill="#6b3fa0"/>
-</g>
-<text x="90" y="20" font-size="20" font-weight="900" font-family="Noto Serif Display" fill="#141414">$13.1bn</text>
-<text x="90" y="35" font-size="10" font-weight="700" fill="#333">US online Black Friday, +11.1%</text>
-<text x="90" y="48" font-size="10" font-weight="700" fill="#333">a record (Adobe) &#183; No. 29</text>
-</svg></div>"""
-
-SCORE_SCENE = """<div class="scene"><svg viewBox="0 0 246 56" width="100%" height="56" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
-<rect width="246" height="56" fill="#1d3b2a"/>
-<path d="M0 46h246" stroke="#fff" stroke-opacity=".5"/><circle cx="123" cy="46" r="12" fill="none" stroke="#fff" stroke-opacity=".5"/>
-<rect x="34" y="6" width="178" height="30" rx="3" fill="#111" stroke="#f4c96b" stroke-width="1.2"/>
-<text x="100" y="26" text-anchor="end" font-size="12" font-weight="800" fill="#fff">MAN UTD</text>
-<text x="123" y="27" text-anchor="middle" font-size="15" font-weight="900" fill="#f4c96b">0-4</text>
-<text x="146" y="26" font-size="12" font-weight="800" fill="#fff">BRENTFORD</text>
-<text x="123" y="53" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">OLD TRAFFORD &#183; FIRST WIN THERE SINCE 1937 &#183; No. 6</text>
-</svg></div>"""
-
-EXTRAS = {1: QUAKE_SCENE, 2: SCORE_SCENE, 3: SHOP_SCENE}

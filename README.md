@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261128/ichaiwizm/mf-news-2026-11-28/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 [![reward](https://make.fun/badge/news-image-20261128/ichaiwizm/mf-news-2026-11-28/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
-A one-page editorial broadsheet summing up the world news of Saturday 28 November 2026: 37 dated stories across six regions, a numbered world map, key numbers and drawn scenes, led by Taiwan's local elections. `main.ts` copies the pre-rendered `assets/entry.png` to `/output/entry.png` (no network, same bytes every run); `build/` holds the Python + headless-Chrome renderer that drew it.
+A one-page editorial broadsheet summing up the world news of Saturday 28 November 2026: 50 dated, sourced stories across 11 regions and about 20 fields, a numbered world map, seven key numbers and ten drawn scenes, led by Taiwan's local elections. `main.ts` copies the pre-rendered `assets/entry.png` to `/output/entry.png` (no network, same bytes every run); `build/` holds the Python + headless-Chrome renderer that drew it.
 
 ## Run it
 
