@@ -42,6 +42,7 @@ PANELS = [
 # region -> list of (icon, text, lon, lat)
 BRIEFS = [
     ("Europe", [
+        ("missile", "Russia says it downed 1,246 Ukrainian drones overnight", 37.6, 55.8),
         ("protest", "Albania: tear gas at anti-Rama rally; 30 hurt", 19.8, 41.3),
         ("oil", "Spain: capsized diesel tanker towed; Murcia objects", 1.4, 38.9),
         ("football", "Brentford win 4-0 at Man Utd; Alavés beat Real 2-1", -2.3, 53.5),
@@ -116,7 +117,7 @@ NUMBERS = [
 ]
 
 BRIEF_SPLIT = 5  # first 5 regions in the left brief column
-LAYOUT = {"ph": 228, "arth": 132, "leftw": 330, "maph": 176}
+LAYOUT = {"ph": 228, "arth": 132, "leftw": 330, "maph": 168}
 FOOTER = (
     "<span>Sources: AP &middot; Reuters &middot; AFP &middot; BBC &middot; Al Jazeera &middot; Guardian &middot; ABC (Aus) &middot; "
     "Focus Taiwan &middot; Kyiv Independent &middot; France 24 &middot; Euronews &middot; CNN &middot; Korea Herald &middot; Xinhua &middot; ESPN &middot; USGS</span>"

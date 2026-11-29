@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from icons import icon  # noqa: E402
 import stories_b as B  # noqa: E402
 from scenes import SCENES  # noqa: E402
+from scenes_rich import RICH  # noqa: E402
 from mapdata import project  # noqa: E402
 
 COL = {
@@ -63,7 +64,7 @@ def panels_html():
     for i, p in enumerate(B.PANELS, 1):
         c = COL[p["region"]]
         out.append(
-            f'<div class="pn"><div class="art">{SCENES[p["scene"]]}</div>'
+            f'<div class="pn"><div class="art">{RICH.get(p["scene"], SCENES[p["scene"]])}</div>'
             f'<div class="pk" style="color:{c}"><i class="pnum" style="background:{c}">{i}</i>{e(p["kicker"])}</div>'
             f'<div class="ph">{e(p["head"])}</div>'
             f'<div class="pr"><b style="color:{c}">{e(p["num"])}</b><span>{e(p["numlab"])}</span></div></div>'
@@ -99,9 +100,9 @@ body{font-family:'Inter',sans-serif;color:#141414;padding:8px 10px 0 10px;positi
 .pn .art svg{display:block}
 .pnum{font-style:normal;display:inline-block;width:16px;height:16px;border-radius:8px;color:#fff;font-weight:900;font-size:10.5px;text-align:center;line-height:16px;margin-right:4px;letter-spacing:0;vertical-align:1px}
 .pk{font-size:10px;font-weight:900;letter-spacing:1.2px;padding:3px 5px 0}
-.ph{font-family:'Noto Serif Display','Noto Serif',serif;font-weight:900;font-size:16.5px;line-height:1.08;padding:1px 6px 0;flex:1}
+.ph{font-family:'Noto Serif Display','Noto Serif',serif;font-weight:900;font-size:17.5px;line-height:1.06;padding:1px 6px 0;flex:1}
 .pr{display:flex;align-items:center;gap:6px;padding:2px 6px 4px;border-top:1px dotted #bbb;margin:0 0 0}
-.pr b{font-family:'Noto Serif Display','Noto Serif',serif;font-weight:900;font-size:23px;line-height:1;white-space:nowrap}
+.pr b{font-family:'Noto Serif Display','Noto Serif',serif;font-weight:900;font-size:27px;line-height:1;white-space:nowrap}
 .pr span{font-size:10px;font-weight:700;line-height:1.15;color:#333}
 .low{display:flex;gap:10px;margin-top:7px}
 .left{width:%(leftw)spx;flex:none}
@@ -117,7 +118,7 @@ body{font-family:'Inter',sans-serif;color:#141414;padding:8px 10px 0 10px;positi
 .bc{flex:1;min-width:0}
 .btitle{font-size:10px;font-weight:900;letter-spacing:1.2px}
 .bh{font-size:10.4px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;border-bottom:2px solid;margin:3px 0 1px}
-.b{display:flex;gap:4px;align-items:center;font-size:11.3px;line-height:14.9px;font-weight:600;white-space:nowrap;overflow:hidden;border-bottom:1px dotted #d0d0d0}
+.b{display:flex;gap:4px;align-items:center;font-size:11.3px;line-height:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;border-bottom:1px dotted #d0d0d0}
 .b svg{flex:none}
 .foot{position:absolute;left:10px;right:10px;bottom:4px;font-size:9.6px;color:#444;border-top:1px solid #141414;padding-top:2px;display:flex;justify-content:space-between}
 """
